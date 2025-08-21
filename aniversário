@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surpresa Especial - Bellatriz</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .card-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            perspective: 1000px;
+        }
+        
+        .card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes titlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .main-message {
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .click-instruction {
+            font-size: 1.1rem;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-weight: 600;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .gift-box {
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            animation: giftFloat 3s ease-in-out infinite;
+        }
+        
+        .gift-box:nth-child(1) { animation-delay: 0s; }
+        .gift-box:nth-child(2) { animation-delay: 0.5s; }
+        .gift-box:nth-child(3) { animation-delay: 1s; }
+        .gift-box:nth-child(4) { animation-delay: 1.5s; }
+        
+        @keyframes giftFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-5px) scale(1.02); }
+        }
+        
+        .gift-box:hover {
+            transform: scale(1.1) rotate(2deg);
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        
+        .gift-box p {
+            margin-top: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .message {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+            margin: 30px 0;
+            opacity: 0;
+            animation: messageSlide 2s ease-out 1s forwards;
+        }
+        
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .interactive-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .interactive-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f093fb;
+            animation: confettiFall 3s linear infinite;
+        }
+        
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .balloon {
+            position: absolute;
+            animation: balloonFloat 4s ease-in-out infinite;
+        }
+        
+        @keyframes balloonFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            animation: modalFadeIn 0.5s ease-out;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, #fff 0%, #f8f9ff 100%);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            animation: modalBounce 0.6s ease-out 0.2s forwards;
+            border: 3px dashed #667eea;
+            margin: 20px;
+        }
+        
+        .modal h2 {
+            color: #667eea;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .modal p {
+            color: #555;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .modal-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            margin: 10px;
+        }
+        
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes modalBounce {
+            from { transform: scale(0.8); }
+            to { transform: scale(1); }
+        }
+        
+        .gift-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: giftBounce 1s ease-in-out infinite;
+        }
+        
+        @keyframes giftBounce {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .voucher {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            border: 3px solid #667eea;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .voucher-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .voucher-code {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #667eea;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border: 2px dashed #667eea;
+        }
+        
+        .discount-voucher {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: 3px solid #ff4757;
+        }
+        
+        .discount-voucher .voucher-title {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .discount-voucher .voucher-code {
+            background: white;
+            color: #ff4757;
+            border-color: #ff4757;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card {
+                padding: 20px;
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .main-message {
+                font-size: 1.1rem;
+            }
+            
+            .gifts-grid {
+                gap: 15px;
+            }
+            
+            .gift-box {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card-container">
+        <div class="card">
+            <!-- Balões decorativos -->
+            <svg class="balloon" style="top: 10px; left: 20px;" width="30" height="40" viewBox="0 0 30 40">
+                <ellipse cx="15" cy="15" rx="12" ry="15" fill="#ff6b6b"/>
+                <line x1="15" y1="30" x2="15" y2="40" stroke="#333" stroke-width="1"/>
+            </svg>
+            
+            <svg class="balloon" style="top: 15px; right: 25px;" width="30" height="40" viewBox="0 0 30 40">
+                <ellipse cx="15" cy="15" rx="12" ry="15" fill="#4ecdc4"/>
+                <line x1="15" y1="30" x2="15" y2="40" stroke="#333" stroke-width="1"/>
+            </svg>
+            
+            <h1 class="title">🎉 Surpresa Especial! 🎉</h1>
+            
+            <p class="main-message">
+                Você foi contemplada com um <strong>PRESENTE EXCLUSIVO</strong> da Bellatriz!
+            </p>
+            
+            <p class="click-instruction">
+                ✨ Escolha sua caixa de presente e descubra sua surpresa! ✨
+            </p>
+            
+            <!-- Grid de presentes para escolher -->
+            <div class="gifts-grid">
+                <div class="gift-box" onclick="openGift(1)" data-gift="1">
+                    <svg width="70" height="70" viewBox="0 0 100 100">
+                        <rect x="25" y="45" width="50" height="40" fill="#ff6b6b" rx="3"/>
+                        <rect x="20" y="60" width="60" height="8" fill="#ffd700"/>
+                        <rect x="46" y="40" width="8" height="50" fill="#ffd700"/>
+                        <ellipse cx="42" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <ellipse cx="58" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <circle cx="50" cy="42" r="4" fill="#ffed4e"/>
+                        <circle cx="35" cy="55" r="2" fill="#fff" opacity="0.8"/>
+                    </svg>
+                    <p>Presente 1</p>
+                </div>
+                
+                <div class="gift-box" onclick="openGift(2)" data-gift="2">
+                    <svg width="70" height="70" viewBox="0 0 100 100">
+                        <rect x="25" y="45" width="50" height="40" fill="#4ecdc4" rx="3"/>
+                        <rect x="20" y="60" width="60" height="8" fill="#ffd700"/>
+                        <rect x="46" y="40" width="8" height="50" fill="#ffd700"/>
+                        <ellipse cx="42" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <ellipse cx="58" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <circle cx="50" cy="42" r="4" fill="#ffed4e"/>
+                        <circle cx="65" cy="70" r="1.5" fill="#fff" opacity="0.8"/>
+                    </svg>
+                    <p>Presente 2</p>
+                </div>
+                
+                <div class="gift-box" onclick="openGift(3)" data-gift="3">
+                    <svg width="70" height="70" viewBox="0 0 100 100">
+                        <rect x="25" y="45" width="50" height="40" fill="#f093fb" rx="3"/>
+                        <rect x="20" y="60" width="60" height="8" fill="#ffd700"/>
+                        <rect x="46" y="40" width="8" height="50" fill="#ffd700"/>
+                        <ellipse cx="42" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <ellipse cx="58" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <circle cx="50" cy="42" r="4" fill="#ffed4e"/>
+                        <circle cx="40" cy="75" r="1" fill="#fff" opacity="0.8"/>
+                    </svg>
+                    <p>Presente 3</p>
+                </div>
+                
+                <div class="gift-box" onclick="openGift(4)" data-gift="4">
+                    <svg width="70" height="70" viewBox="0 0 100 100">
+                        <rect x="25" y="45" width="50" height="40" fill="#667eea" rx="3"/>
+                        <rect x="20" y="60" width="60" height="8" fill="#ffd700"/>
+                        <rect x="46" y="40" width="8" height="50" fill="#ffd700"/>
+                        <ellipse cx="42" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <ellipse cx="58" cy="42" rx="8" ry="5" fill="#ffd700"/>
+                        <circle cx="50" cy="42" r="4" fill="#ffed4e"/>
+                        <circle cx="60" cy="65" r="2" fill="#fff" opacity="0.8"/>
+                    </svg>
+                    <p>Presente 4</p>
+                </div>
+            </div>
+            
+            <p class="message">
+                Cada presente contém uma surpresa única! Escolha com cuidado... 
+                ou deixe seu coração decidir! 💖
+                <br><br>
+                <em>Com carinho, Nós da Bellatriz</em>
+            </p>
+            
+            <button id="scheduleBtn" class="interactive-btn" onclick="schedulePickup()" style="background: linear-gradient(45deg, #25d366, #128c7e); font-size: 1.1rem; display: none; animation: slideInUp 0.8s ease-out;">
+                📅 Agende sua Retirada
+            </button>
+            
+            <!-- Elementos de brilho -->
+            <div class="sparkle" style="top: 20%; left: 10%; animation-delay: 0s;"></div>
+            <div class="sparkle" style="top: 30%; right: 15%; animation-delay: 0.5s;"></div>
+            <div class="sparkle" style="bottom: 40%; left: 20%; animation-delay: 1s;"></div>
+            <div class="sparkle" style="bottom: 20%; right: 10%; animation-delay: 1.5s;"></div>
+        </div>
+    </div>
+
+    <!-- Modal do Brinde Especial -->
+    <div id="specialPrizeModal" class="modal">
+        <div class="modal-content">
+            <div class="gift-icon">🎁</div>
+            <h2>Parabéns!</h2>
+            
+            <div class="voucher">
+                <div class="voucher-title">🎁 BRINDE ESPECIAL 🎁</div>
+                <div class="voucher-code">🎉 Você ganhou um brinde 🎉</div>
+                <p style="color: #333; font-weight: 600;">Válido na Bellatriz</p>
+            </div>
+            
+            <p><strong>📱 TIRE UM PRINT desta tela!</strong></p>
+            <p>Mostre este vale na nossa loja <strong>Bellatriz</strong> para retirar seu brinde especial!</p>
+            <p style="font-size: 0.9rem; color: #777;">*Válido por 30 dias a partir de hoje</p>
+            
+            <button class="modal-btn" onclick="closeModal()">Que Legal! 🎉</button>
+            <button class="modal-btn" onclick="shareVoucher()" style="background: linear-gradient(45deg, #4ecdc4, #44a08d);">Compartilhar 📤</button>
+        </div>
+    </div>
+
+    <!-- Modal do Desconto -->
+    <div id="discountModal" class="modal">
+        <div class="modal-content">
+            <div class="gift-icon">💰</div>
+            <h2>Incrível!</h2>
+            
+            <div class="voucher discount-voucher">
+                <div class="voucher-title">💰 30% DE DESCONTO 💰</div>
+                <div class="voucher-code">🔥 Você ganhou 30% de desconto 🔥</div>
+                <p style="color: white; font-weight: 600;">Na sua próxima compra</p>
+            </div>
+            
+            <p><strong>📱 TIRE UM PRINT desta tela!</strong></p>
+            <p>Mostre este cupom na nossa loja <strong>Bellatriz</strong> e ganhe <strong>30% de desconto</strong> na sua próxima compra!</p>
+            <p style="font-size: 0.9rem; color: #777;">*Válido por 30 dias a partir de hoje</p>
+            
+            <button class="modal-btn" onclick="closeModal()">Adorei! 💖</button>
+            <button class="modal-btn" onclick="shareVoucher()" style="background: linear-gradient(45deg, #ff6b6b, #ff8e8e);">Compartilhar 📤</button>
+        </div>
+    </div>
+
+    <script>
+        // Array com os tipos de prêmios (2 brindes especiais, 2 descontos)
+        const prizes = [
+            { type: 'special', modal: 'specialPrizeModal' },
+            { type: 'discount', modal: 'discountModal' },
+            { type: 'special', modal: 'specialPrizeModal' },
+            { type: 'discount', modal: 'discountModal' }
+        ];
+        
+        // Embaralha os prêmios para que sejam aleatórios
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+        
+        // Embaralha os prêmios no carregamento da página
+        const shuffledPrizes = shuffleArray([...prizes]);
+        
+        function openGift(giftNumber) {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f093fb', '#667eea', '#feca57'];
+            
+            // Desabilita todos os presentes após escolha
+            const allGifts = document.querySelectorAll('.gift-box');
+            allGifts.forEach(gift => {
+                gift.style.pointerEvents = 'none';
+                gift.style.opacity = '0.5';
+            });
+            
+            // Destaca o presente escolhido
+            const chosenGift = document.querySelector(`[data-gift="${giftNumber}"]`);
+            chosenGift.style.opacity = '1';
+            chosenGift.style.transform = 'scale(1.2)';
+            chosenGift.style.border = '3px solid #ffd700';
+            
+            // Explosão de confetes
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() * 1 + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    
+                    document.body.appendChild(confetti);
+                    
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }, i * 40);
+            }
+            
+            // Mostra o modal correspondente ao prêmio
+            const prize = shuffledPrizes[giftNumber - 1];
+            setTimeout(() => {
+                document.getElementById(prize.modal).style.display = 'flex';
+            }, 1500);
+
+            // Mostra o botão de agendamento após 3 segundos
+            setTimeout(() => {
+                const scheduleBtn = document.getElementById('scheduleBtn');
+                scheduleBtn.style.display = 'block';
+            }, 3000);
+        }
+        
+        function closeModal() {
+            document.getElementById('specialPrizeModal').style.display = 'none';
+            document.getElementById('discountModal').style.display = 'none';
+        }
+        
+        function shareVoucher() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Prêmio Especial Bellatriz',
+                    text: 'Ganhei um prêmio especial da Bellatriz! 🎁',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback para copiar o link
+                navigator.clipboard.writeText(window.location.href).then(() => {
+                    alert('Link copiado! Compartilhe com seus amigos! 📋');
+                });
+            }
+        }
+        
+        function createFireworks() {
+            const card = document.querySelector('.card');
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.style.position = 'absolute';
+                    firework.style.width = '6px';
+                    firework.style.height = '6px';
+                    firework.style.backgroundColor = '#ffd700';
+                    firework.style.borderRadius = '50%';
+                    firework.style.left = '50%';
+                    firework.style.top = '50%';
+                    firework.style.pointerEvents = 'none';
+                    
+                    const angle = (i / 20) * 360;
+                    const distance = 100;
+                    const x = Math.cos(angle * Math.PI / 180) * distance;
+                    const y = Math.sin(angle * Math.PI / 180) * distance;
+                    
+                    firework.style.animation = `fireworkExplosion 1s ease-out forwards`;
+                    firework.style.setProperty('--x', x + 'px');
+                    firework.style.setProperty('--y', y + 'px');
+                    
+                    card.appendChild(firework);
+                    
+                    setTimeout(() => {
+                        firework.remove();
+                    }, 1000);
+                }, i * 20);
+            }
+        }
+        
+        function schedulePickup() {
+            // Abre o WhatsApp com mensagem pré-definida
+            const phoneNumber = '5514996311703';
+            const message = 'Olá! Gostaria de agendar a retirada do meu prêmio especial da Bellatriz! 🎁';
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            
+            // Abre em nova aba
+            window.open(whatsappUrl, '_blank');
+        }
+        
+        // Adiciona animação de fogos de artifício
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fireworkExplosion {
+                0% {
+                    transform: translate(0, 0) scale(1);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translate(var(--x), var(--y)) scale(0);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972b1a5026daf1f5',t:'MTc1NTc4OTUwNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
